@@ -8,8 +8,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Wise Work — Enterprise AI, Cloud & Patent Innovation",
-    template: "%s · Wise Work",
+    default: "Wise Work | Enterprise AI, Cloud & Patent Innovation",
+    template: "%s | Wise Work",
   },
   description:
     "AI-native company building enterprise products (Wise Ultima™, Wise Migrate™, iStruct™, Wise Maestro™), delivering AI and IT services and turning ideas into patents with Patent Gym™.",
