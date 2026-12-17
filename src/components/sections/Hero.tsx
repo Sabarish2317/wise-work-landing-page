@@ -71,7 +71,7 @@ export const Hero = () => {
             <SplitWords
               immediate
               delay={0.25}
-              lines={["Building a wiser tomorrow, today.", "driven by exceptional service."]}
+              lines={["Let's Build A Wiser Tomorrow, Today", "driven by exceptional service."]}
             />
           </h1>
           <motion.p

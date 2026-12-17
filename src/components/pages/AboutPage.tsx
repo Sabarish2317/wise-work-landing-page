@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, Eyebrow } from "@/components/ui/Card";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ACADEMIC, CONTACT, FOUNDER, GLANCE_STATS, VISION } from "@/content/site";
+import { ACADEMIC, CONTACT, FOUNDER, VISION } from "@/content/site";
 
 const Section = ({ children }: { children: React.ReactNode }) => (
   <section className="relative px-4 py-10 sm:px-8 sm:py-14 lg:px-16">
@@ -29,23 +29,6 @@ export const AboutPage = () => (
         Get in touch
       </Button>
     </PageHero>
-
-    <Section>
-      <Stagger className="grid w-full grid-cols-2 overflow-hidden rounded-xl border-2 border-line bg-white lg:grid-cols-4" stagger={0.05} amount={0.2}>
-        {GLANCE_STATS.map((stat, i) => (
-          <StaggerItem
-            key={stat.label}
-            className={`flex flex-col gap-2 border-line p-5 sm:p-7 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t" : ""} ${
-              i % 4 === 2 ? "lg:border-l" : ""
-            } ${i < 4 ? "lg:border-t-0" : ""}`}
-          >
-            <span className="font-mono text-[30px] leading-none font-medium text-ink sm:text-[40px]">{stat.value}</span>
-            <span className="h-[3px] w-8 rounded-full bg-brand" />
-            <span className="text-[14px] leading-[1.4] text-muted sm:text-[15px]">{stat.label}</span>
-          </StaggerItem>
-        ))}
-      </Stagger>
-    </Section>
 
     <Section>
       <SectionHeading eyebrow="Our Vision" title={VISION.title} />

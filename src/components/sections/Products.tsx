@@ -161,10 +161,10 @@ export const Products = () => {
                 </AnimatePresence>
                 <Link
                   href={`/products/${product.slug}`}
-                  className="group py-3 text-base leading-[1.2] font-medium tracking-[0.01em] whitespace-nowrap text-ink"
+                  className="group py-3 text-base leading-[1.2] font-medium tracking-[0.01em] whitespace-nowrap text-brand hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   Learn More{" "}
-                  <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </Link>
               </div>
 

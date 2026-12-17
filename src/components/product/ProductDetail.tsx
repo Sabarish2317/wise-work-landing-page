@@ -8,7 +8,6 @@ import { EASE_OUT_EXPO, Reveal, Stagger, StaggerItem } from "@/components/motion
 import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { Button } from "@/components/ui/Button";
 import { Card, CARD_GRADIENT, Eyebrow } from "@/components/ui/Card";
-import { CaseStudyCard } from "@/components/ui/CaseStudyCard";
 import { ComparisonTable } from "@/components/ui/ComparisonTable";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -197,9 +196,6 @@ export const ProductDetail = ({ product }: { product: Product }) => (
       <Button href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(`${product.name} demo`)}`} withPhone>
         Book a demo
       </Button>
-      <Button href="#results" variant="light">
-        See results <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
-      </Button>
     </PageHero>
     <HeroShot product={product} />
     {product.steps && <Steps product={product} />}
@@ -210,16 +206,6 @@ export const ProductDetail = ({ product }: { product: Product }) => (
       <Reveal className="w-full" amount={0.1}>
         <ComparisonTable comparison={product.comparison} />
       </Reveal>
-    </Section>
-    <Section id="results">
-      <SectionHeading eyebrow="Proven Impact" title="Client use cases" />
-      <Stagger className="flex w-full flex-col gap-6" stagger={0.1} amount={0.1}>
-        {product.cases.map((study) => (
-          <StaggerItem key={study.title}>
-            <CaseStudyCard study={study} />
-          </StaggerItem>
-        ))}
-      </Stagger>
     </Section>
     <OtherProducts current={product} />
   </main>

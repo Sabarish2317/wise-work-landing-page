@@ -156,7 +156,7 @@ export const ServicesPage = () => (
     </section>
 
     <Section>
-      <SectionHeading eyebrow="Technologies" title="Fast, scalable and secure" description="The stack we build with across backend, frontend, AI, data, cloud and XR." />
+      <SectionHeading eyebrow="Technologies" title="Fast, scalable and secure" description="The stack we build with across backend, frontend, AI, data and cloud." />
       <Reveal className="flex w-full flex-col items-center gap-6" amount={0.2}>
         <ul className="flex flex-wrap justify-center gap-2">
           {TECH_GROUPS.map((group, i) => (
@@ -172,8 +172,18 @@ export const ServicesPage = () => (
             </motion.li>
           ))}
         </ul>
-        <div className="w-full max-w-[900px] overflow-hidden rounded-xl border-2 border-line bg-white p-4 sm:p-8">
-          <Image src="/deck/tech-stack.webp" alt="Technology logos including Django, Node.js, React, PyTorch, OpenAI, Azure and Unity" width={1320} height={600} className="h-auto w-full" />
+        <div aria-label="Technologies including Django, Node.js, React, PyTorch, OpenAI and Azure" className="group w-full overflow-hidden rounded-xl border-2 border-line bg-white py-4 motion-reduce:overflow-x-auto">
+          <div className="flex w-max animate-marquee [animation-direction:reverse] [animation-duration:90s] group-hover:[animation-play-state:paused]">
+            {[0, 1].map((copy) => (
+              <div key={copy} aria-hidden="true" className="flex shrink-0 items-center">
+                {[0, 1, 2, 3, 4].map((row) => (
+                  <div key={row} className="relative h-[76px] w-[1003px] shrink-0 overflow-hidden">
+                    <Image src="/deck/tech-stack.webp" alt="" width={1320} height={600} className="absolute left-0 h-auto w-full max-w-none" style={{ top: `-${row * 76}px` }} />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </Reveal>
     </Section>

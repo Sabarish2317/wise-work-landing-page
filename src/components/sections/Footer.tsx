@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { EASE_OUT_EXPO, Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { CONTACT, PRODUCTS } from "@/content/site";
 
@@ -30,8 +30,6 @@ const LINK_GROUPS = [
   },
 ];
 
-const WORDMARK = "WiseWork".split("");
-
 export const Footer = () => {
   const footerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: footerRef, offset: ["start end", "end end"] });
@@ -52,9 +50,9 @@ export const Footer = () => {
       <Reveal className="relative flex flex-col items-center gap-9 text-center text-white">
         <div className="flex flex-col items-center gap-6">
           <div className="flex flex-col gap-4">
-            <h2 className="text-[34px] leading-[1.1] font-medium tracking-[-0.01em] sm:text-[42px]">Let&apos;s Work Together</h2>
+            <h2 className="text-[34px] leading-[1.1] font-medium tracking-[-0.01em] sm:text-[42px]">Let&apos;s Build A Wiser Tomorrow, Today</h2>
             <p className="mx-auto max-w-[340px] text-base leading-[1.25] tracking-[0.01em] text-white/90">
-              Let&apos;s build a wiser tomorrow, today. Tell us what you&apos;re working on.
+              Tell us what you&apos;re working on.
             </p>
           </div>
           <Button href={`mailto:${CONTACT.email}`} variant="white" withPhone className="py-[15px]">
@@ -81,7 +79,7 @@ export const Footer = () => {
         </ul>
       </Reveal>
 
-      <div className="relative flex w-full max-w-[1169px] flex-col gap-5 text-white">
+      <div className="relative flex w-full max-w-[1169px] flex-col gap-8 text-white">
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 border-t border-white/20 pt-8 sm:grid-cols-3">
           {LINK_GROUPS.map((group) => (
             <div key={group.title} className="flex flex-col gap-3">
@@ -109,29 +107,7 @@ export const Footer = () => {
           </div>
         </nav>
 
-        <motion.p
-          aria-label="WiseWork"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.4 }}
-          className="flex justify-center overflow-hidden text-center text-[clamp(64px,17.8vw,208px)] leading-[1.1] font-medium tracking-[-0.01em] select-none"
-        >
-          {WORDMARK.map((letter, i) => (
-            <motion.span
-              key={i}
-              aria-hidden
-              className="inline-block"
-              variants={{
-                hidden: { y: "100%", opacity: 0 },
-                visible: { y: "0%", opacity: 1 },
-              }}
-              transition={{ duration: 1.1, ease: EASE_OUT_EXPO, delay: i * 0.05 }}
-            >
-              {letter}
-            </motion.span>
-          ))}
-        </motion.p>
-        <div className="flex flex-col items-center justify-between gap-2 text-sm leading-6 font-medium sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-6 text-sm leading-6 font-medium sm:flex-row">
           <p>© WiseWork.in · Since 2023</p>
           <div className="flex gap-4">
             <a href="#" className="transition-opacity hover:opacity-70">

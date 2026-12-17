@@ -217,12 +217,11 @@ export const PatentGymPage = () => (
                 ease: EASE_OUT_EXPO,
                 delay: i * 0.08,
               }}
-              className={`flex flex-col gap-1 rounded-xl px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 ${
+              className={`flex w-full flex-col gap-1 rounded-xl border-2 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 ${
                 i === 1
-                  ? "bg-brand text-white shadow-[var(--shadow-cta)]"
-                  : "border-2 border-line bg-white text-ink"
+                  ? "border-transparent bg-brand text-white shadow-[var(--shadow-cta)]"
+                  : "border-line bg-white text-ink"
               }`}
-              style={{ marginInline: `${i * 1.5}%` }}
             >
               <p className="text-lg font-medium">{layer.title}</p>
               <p

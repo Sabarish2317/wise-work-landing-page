@@ -26,7 +26,7 @@ export default function Home() {
       <Products />
       <Services />
       <Offerings />
-      <Impact />
+      {/* <Impact /> */}
       <Recognition />
       <Footprint />
       <Founders />

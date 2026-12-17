@@ -28,10 +28,8 @@ export const GLANCE_STATS = [
 ];
 
 export const CLIENT_LOGOS = [
-  { name: "SDAIA", file: "sdaia" },
   { name: "Ministry of Communications and Information Technology", file: "mcit" },
   { name: "DXC Technology", file: "dxc" },
-  { name: "Allianz", file: "allianz" },
   { name: "Wareef", file: "wareef" },
   { name: "MIS", file: "mis" },
   { name: "Tamer Group", file: "tamer" },
@@ -434,13 +432,12 @@ export const SERVICE_EXTRAS = [
   "Computer Vision and Document AI",
   "Cloud Cost Optimization",
   "Data Engineering and Analytics",
-  "IoT and Robotics",
   "Frontend Development",
   "Backend Development",
   "Patent Tech Consulting",
 ];
 
-export const TECH_GROUPS = ["Backend", "Frontend", "AI and ML", "Data", "Cloud", "3D and XR"];
+export const TECH_GROUPS = ["Backend", "Frontend", "AI and ML", "Data", "Cloud"];
 
 export const EMAIL_CASE = {
   client: "US-NY insurance giant",
@@ -599,57 +596,66 @@ export const NAV_LINKS = [
   { label: "Products", href: "/#products" },
   { label: "Services", href: "/services" },
   { label: "Patent Gym™", href: "/patent-gym" },
-  { label: "Impact", href: "/#impact" },
   { label: "About", href: "/about" },
 ];
 
-/**
- * PLACEHOLDER team members — not real people. Replace names, bios and links,
- * and add a `photo` path to show a portrait instead of the illustrated avatar.
- */
 export type TeamMember = {
   name: string;
   role: string;
   team: string;
-  bio: string;
-  linkedin: string;
+  bio?: string;
+  linkedin?: string;
   photo?: string;
 };
 
 export const TEAM: TeamMember[] = [
   {
-    name: "Full Name",
-    role: "Chief Executive Officer",
-    team: "Leadership",
-    bio: "Sets company direction and leads enterprise partnerships.",
-    linkedin: "#",
+    name: "Kiruthika R.",
+    role: "Senior Software Engineer",
+    team: "Engineering",
+    bio: "Contributes to the development and improvement of software solutions.",
+    photo: "/team/Kiruthika. R.png",
   },
   {
-    name: "Full Name",
-    role: "Chief Technology Officer",
-    team: "Leadership",
-    bio: "Owns platform architecture across all four products.",
-    linkedin: "#",
+    name: "Sruthi S.",
+    role: "Senior Software Engineer",
+    team: "Engineering",
+    bio: "Contributes to building and enhancing software solutions.",
+    photo: "/team/Sruthi S.png",
   },
   {
-    name: "Full Name",
-    role: "Lead AI Engineer",
-    team: "AI Engineering",
-    bio: "Builds agentic and RAG systems for Wise Maestro™.",
-    linkedin: "#",
+    name: "Sachin",
+    role: "Software Associate",
+    team: "Engineering",
+    bio: "Contributes to building and improving software solutions.",
+    photo: "/team/sachin.jpeg",
   },
   {
-    name: "Full Name",
-    role: "AI Engineer",
-    team: "AI Engineering",
-    bio: "Works on Arabic and English document extraction in iStruct™.",
-    linkedin: "#",
+    name: "Santhosh",
+    role: "Software Associate",
+    team: "Engineering",
+    bio: "Contributes to building and improving user interfaces.",
+    photo: "/team/santhosh.jpeg",
   },
   {
-    name: "Full Name",
-    role: "ML Engineer",
-    team: "AI Engineering",
-    bio: "Trains the prediction models behind Wise Ultima™.",
-    linkedin: "#",
+    name: "Sujith",
+    role: "Software Associate",
+    team: "Engineering",
+    bio: "Contributes to developing and refining software features.",
+    photo: "/team/Sujith. A.png",
+  },
+  {
+    name: "Jaanu",
+    role: "Software Associate",
+    team: "Engineering",
+    bio: "Helps build software solutions that support user needs.",
+    photo: "/team/Jaanus Sri K G.png",
+  },
+  {
+    name: "Rohit",
+    role: "Software Associate",
+    team: "Engineering",
+    bio: "Supports the delivery and improvement of software applications.",
+    photo: "/team/Rohith P.png",
   },
 ];
