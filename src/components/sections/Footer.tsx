@@ -9,9 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { CONTACT, PRODUCTS } from "@/content/site";
 
 const SOCIALS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com", icon: "/figma/linkedin.svg" },
-  { label: "X", href: "https://x.com", icon: "/figma/x.svg" },
-  { label: "WhatsApp", href: "https://wa.me", icon: "/figma/whatsapp.svg" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/ww-in/", icon: "/figma/linkedin.svg" },
 ];
 
 const LINK_GROUPS = [

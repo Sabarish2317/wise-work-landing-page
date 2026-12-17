@@ -25,7 +25,11 @@ export const AboutPage = () => (
       title={["An AI-Native Company", "Built for Enterprise Delivery"]}
       body="Since 2023 we have built enterprise AI products, delivered engineering services and turned ideas into patents for clients across India, Saudi Arabia and the USA."
     >
-      <Button href={`mailto:${CONTACT.email}`} withPhone>
+      <Button href={`mailto:${CONTACT.email}`}>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
         Get in touch
       </Button>
     </PageHero>
