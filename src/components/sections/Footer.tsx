@@ -53,7 +53,7 @@ export const Footer = () => {
               Tell us what you&apos;re working on.
             </p>
           </div>
-          <Button href={`mailto:${CONTACT.email}`} variant="white" withPhone className="py-[15px]">
+          <Button href="/book-a-call" variant="white" withPhone className="py-[15px]">
             Book a call
           </Button>
           <a href={`mailto:${CONTACT.email}`} className="text-[15px] font-medium text-white/90 underline-offset-4 hover:underline">

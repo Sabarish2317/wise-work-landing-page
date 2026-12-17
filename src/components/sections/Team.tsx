@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
 import { useRef } from "react";
 import { Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -25,7 +24,7 @@ const Silhouette = () => (
 );
 
 const MemberCard = ({ member, index }: { member: TeamMember; index: number }) => (
-  <article className="group flex h-full flex-col gap-4 rounded-xl border border-[#e4e4e4] bg-white p-3 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-500 ease-(--ease-out-expo) hover:-translate-y-1.5 hover:shadow-[0_20px_50px_rgb(28_116_250/0.12)]">
+  <article className="flex h-full flex-col gap-4 rounded-xl border border-[#e4e4e4] bg-white p-3 shadow-[var(--shadow-card)]">
     <div
       className="relative aspect-[4/5] overflow-hidden rounded-lg"
       style={{ backgroundImage: AVATAR_GRADIENTS[index % AVATAR_GRADIENTS.length] }}
@@ -36,17 +35,13 @@ const MemberCard = ({ member, index }: { member: TeamMember; index: number }) =>
           alt={`Portrait of ${member.name}`}
           fill
           sizes="(min-width: 1024px) 220px, 50vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          className="object-cover"
         />
       ) : (
-        <motion.div
-          className="absolute inset-0"
-          whileHover={{ scale: 1.04 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div className="absolute inset-0">
           <div aria-hidden className="absolute -top-10 -right-10 size-32 rounded-full bg-white/30 blur-2xl" />
           <Silhouette />
-        </motion.div>
+        </div>
       )}
       <span className="absolute top-2.5 left-2.5 rounded-full bg-white/85 px-2 py-0.5 font-mono text-[10.5px] font-medium tracking-[0.04em] text-ink uppercase backdrop-blur-sm">
         {member.team}
@@ -54,7 +49,7 @@ const MemberCard = ({ member, index }: { member: TeamMember; index: number }) =>
       {member.linkedin && <a
         href={member.linkedin}
         aria-label={`${member.name} on LinkedIn`}
-        className="absolute right-2.5 bottom-2.5 flex size-8 items-center justify-center rounded-full bg-ink/80 opacity-0 backdrop-blur-sm transition-[opacity,transform] duration-300 group-hover:opacity-100 focus-visible:opacity-100 max-lg:opacity-100"
+        className="absolute right-2.5 bottom-2.5 flex size-8 items-center justify-center rounded-full bg-ink/80 backdrop-blur-sm"
       >
         <Image src="/figma/linkedin.svg" alt="" width={14} height={14} />
       </a>}

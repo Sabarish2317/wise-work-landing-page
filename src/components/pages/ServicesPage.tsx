@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, Eyebrow } from "@/components/ui/Card";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CONTACT, EMAIL_CASE, INDUSTRIES, MENTORA_CASE, SERVICE_EXTRAS, SERVICE_PILLARS, TECH_GROUPS } from "@/content/site";
+import { EMAIL_CASE, INDUSTRIES, MENTORA_CASE, SERVICE_EXTRAS, SERVICE_PILLARS, TECH_GROUPS } from "@/content/site";
 
 const Section = ({ children }: { children: React.ReactNode }) => (
   <section className="relative px-4 py-10 sm:px-8 sm:py-14 lg:px-16">
@@ -22,7 +22,7 @@ export const ServicesPage = () => (
       title={["End-to-End AI", "and IT Services"]}
       body="IT consulting, cloud services, AI and ML solutions and process automation, delivered at scale and speed by the team behind our own platforms."
     >
-      <Button href={`mailto:${CONTACT.email}`} withPhone>
+      <Button href="/book-a-call" withPhone>
         Book a call
       </Button>
       <Button href="#cases" variant="light">

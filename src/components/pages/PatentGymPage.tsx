@@ -119,16 +119,6 @@ export const PatentGymPage = () => (
         </div>
       </Reveal>
 
-      <Reveal className="w-full max-w-[860px] text-center">
-        <blockquote className="text-[22px] leading-[1.35] font-normal tracking-[-0.01em] text-ink text-balance sm:text-[28px]">
-          <span className="text-brand">“</span>
-          {PATENT_GYM.testimonial.quote}
-          <span className="text-brand">”</span>
-        </blockquote>
-        <p className="mt-4 font-mono text-sm text-muted">
-          — {PATENT_GYM.testimonial.author}
-        </p>
-      </Reveal>
     </Section>
 
     <section
@@ -258,6 +248,14 @@ export const PatentGymPage = () => (
           </StaggerItem>
         ))}
       </Stagger>
+    </Section>
+    <Section>
+      <Reveal className="w-full max-w-[680px] text-center">
+        <blockquote className="text-base leading-relaxed text-ink text-balance sm:text-lg">
+          <span className="text-brand">“</span>{PATENT_GYM.testimonial.quote}<span className="text-brand">”</span>
+        </blockquote>
+        <p className="mt-3 font-mono text-sm text-muted">— {PATENT_GYM.testimonial.author}</p>
+      </Reveal>
     </Section>
   </main>
 );

@@ -2,12 +2,14 @@
 
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
 const KNOB_SIZE = 32;
 const PADDING = 8;
 
-/** "Swipe to Book a meet" pill — drag the knob to the end to jump to the contact section. */
+/** "Swipe to Book a meet" pill — drag the knob to the end to open the booking form. */
 export const SwipeToBook = () => {
+  const router = useRouter();
   const trackRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const [booked, setBooked] = useState(false);
@@ -26,7 +28,7 @@ export const SwipeToBook = () => {
 
   const complete = () => {
     setBooked(true);
-    document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
+    router.push("/book-a-call");
     window.setTimeout(() => {
       setBooked(false);
       animate(x, 0, { type: "spring", stiffness: 300, damping: 30 });

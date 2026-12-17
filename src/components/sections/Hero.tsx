@@ -1,7 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { useRef, useState, type FormEvent } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRouter } from "next/navigation";
+import { useRef, type FormEvent } from "react";
 import { EASE_OUT_EXPO } from "@/components/motion/Reveal";
 import { SplitWords } from "@/components/motion/SplitWords";
 import { HeroWidgets, HeroWidgetsCompact } from "./HeroWidgets";
@@ -15,8 +16,7 @@ const fadeUp = (delay: number) => ({
 
 export const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const router = useRouter();
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const contentY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
@@ -24,8 +24,14 @@ export const Hero = () => {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!email) return;
-    setSubmitted(true);
+    const email = new FormData(event.currentTarget).get("email");
+    if (typeof email !== "string" || !email.trim()) return;
+    try {
+      sessionStorage.setItem("wise-work:booking-email", email.trim());
+    } catch {
+      // Visitors who block browser storage can still open the form.
+    }
+    router.push("/book-a-call");
   };
 
   return (
@@ -91,30 +97,15 @@ export const Hero = () => {
             <label htmlFor="hero-email" className="sr-only">
               Email address
             </label>
-            <AnimatePresence mode="wait" initial={false}>
-              {submitted ? (
-                <motion.span
-                  key="thanks"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="min-w-0 flex-1 text-left text-base text-ink sm:w-[220px]"
-                >
-                  You&apos;re on the list ✓
-                </motion.span>
-              ) : (
-                <motion.input
-                  key="input"
-                  exit={{ opacity: 0, y: -8 }}
-                  id="hero-email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  placeholder="Enter your mail address"
-                  className="min-w-0 flex-1 bg-transparent text-base tracking-[0.01em] text-ink outline-none placeholder:text-muted sm:w-[220px] sm:flex-none"
-                />
-              )}
-            </AnimatePresence>
+            <input
+              id="hero-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              placeholder="Enter your mail address"
+              className="min-w-0 flex-1 bg-transparent text-base tracking-[0.01em] text-ink outline-none placeholder:text-muted sm:w-[220px] sm:flex-none"
+            />
             <button
               type="submit"
               className="group shrink-0 rounded-[18px] bg-brand px-5 py-4 text-base leading-[1.2] tracking-[0.01em] text-white shadow-[var(--shadow-cta)] transition-[background-color,transform,box-shadow] duration-300 hover:bg-[#0f66ea] hover:shadow-[0_8px_22px_#9cc3ff] active:scale-[0.96] sm:px-6"

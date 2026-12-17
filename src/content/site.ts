@@ -614,7 +614,7 @@ export const TEAM: TeamMember[] = [
     role: "Senior Software Engineer",
     team: "Engineering",
     bio: "Contributes to the development and improvement of software solutions.",
-    photo: "/team/Kiruthika. R.png",
+    photo: "/team/kiruthika-r-v2.png",
   },
   {
     name: "Sruthi S.",

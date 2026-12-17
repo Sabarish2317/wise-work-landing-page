@@ -200,7 +200,7 @@ export const Services = () => (
           ))}
         </ul>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-[18px]">
-          <Button href="#contact" withPhone>
+          <Button href="/book-a-call" withPhone>
             Book a call
           </Button>
           <Button href="/about" variant="light">

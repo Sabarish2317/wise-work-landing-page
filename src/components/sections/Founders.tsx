@@ -23,7 +23,7 @@ const LEADERS = [
     name: "Venkataraman Sankarapuram",
     role: "Vice President and Country Head, KSA",
     photo: "/team/venkat.png",
-    background: "Formerly Siemens, SAP Labs and Mphasis",
+    background: "Ex-Mphasis, Siemens, SAP Labs, Century Link and FedEx",
     details: ["20+ years in enterprise delivery", "Delivered programs for FedEx, JPMorgan Chase and Thomson Reuters"],
   },
   {
