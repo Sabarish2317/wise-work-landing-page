@@ -43,9 +43,6 @@ const MemberCard = ({ member, index }: { member: TeamMember; index: number }) =>
           <Silhouette />
         </div>
       )}
-      <span className="absolute top-2.5 left-2.5 rounded-full bg-white/85 px-2 py-0.5 font-mono text-[10.5px] font-medium tracking-[0.04em] text-ink uppercase backdrop-blur-sm">
-        {member.team}
-      </span>
       {member.linkedin && <a
         href={member.linkedin}
         aria-label={`${member.name} on LinkedIn`}
