@@ -106,7 +106,7 @@ export const Footer = () => {
         </nav>
 
         <div className="flex flex-col items-center justify-between gap-2 border-t border-white/20 pt-6 text-sm leading-6 font-medium sm:flex-row">
-          <p>© WiseWork.in · Since 2023</p>
+          <p>© Wise Work · Since 2023</p>
           <div className="flex gap-4">
             <a href="#" className="transition-opacity hover:opacity-70">
               Terms
