@@ -61,6 +61,23 @@ export const ServicesPage = () => (
       </Reveal>
     </Section>
 
+    <section className="px-4 py-10 sm:px-8 sm:py-14 lg:px-16">
+      <Reveal className="mx-auto max-w-[1169px]" amount={0.15}>
+        <Card className="relative overflow-hidden p-6 sm:p-10 lg:p-12">
+          <div aria-hidden className="pointer-events-none absolute -top-32 -right-20 size-80 rounded-full bg-brand/10 blur-3xl" />
+          <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+            <div className="max-w-[690px] space-y-4">
+              <Eyebrow>Security services</Eyebrow>
+              <h2 className="text-[30px] leading-[1.1] font-medium tracking-[-0.03em] text-ink sm:text-[40px]">Cybersecurity &amp; Secure AI</h2>
+              <p className="text-base leading-relaxed text-muted sm:text-lg">Protect your systems, data and AI applications with security advisory, testing, secure engineering and incident response.</p>
+              <div className="flex flex-wrap gap-2 pt-1">{["AI security", "Security testing", "Incident response"].map(tag=><span key={tag} className="rounded-full border border-line bg-white px-3 py-1.5 text-sm text-ink">{tag}</span>)}</div>
+            </div>
+            <Button href="/services/cybersecurity" className="shrink-0">Explore security services <span aria-hidden>↗</span></Button>
+          </div>
+        </Card>
+      </Reveal>
+    </section>
+
     <section id="cases" className="relative scroll-mt-24 px-4 py-10 sm:px-8 sm:py-14 lg:px-16">
       <div className="mx-auto flex max-w-[1169px] flex-col items-center gap-10">
         <SectionHeading eyebrow="In Production" title="Client use cases" />
