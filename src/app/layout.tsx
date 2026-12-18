@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Footer } from "@/components/sections/Footer";
 import { Header } from "@/components/sections/Header";
+import { ChatLauncher } from "@/components/chatbot/ChatLauncher";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Footer />
         </SmoothScroll>
+        <ChatLauncher />
       </body>
     </html>
   );

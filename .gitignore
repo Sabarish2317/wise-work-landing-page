@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private chatbot source and local review artifacts
+/docs/WISEWORK_KNOWLEDGE_BASE.md
+/knowledge-private/
+/knowledge-inventory.json
+/knowledge-inventory-test.json
