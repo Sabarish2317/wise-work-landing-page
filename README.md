@@ -13,6 +13,12 @@ npm run dev     # http://localhost:3000
 npm run build && npm start
 ```
 
+The book-a-call form uses Web3Forms. Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`
+in the deployment environment before building the site, and rebuild and redeploy
+after changing it. For local development, set it in `.env.local` and restart the
+development server. If automatic submission fails, visitors can send their
+request through their email app using the link shown in the form.
+
 ## Pages
 
 | Route | Content |

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CONTACT } from "@/content/site";
 
@@ -44,22 +44,25 @@ const CallWave = () => (
 
 export const BookingForm = () => {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const [errorCount, setErrorCount] = useState(0);
-
-  useEffect(() => {
-    if (status !== "error") return;
-    const timer = window.setTimeout(() => setStatus("idle"), 6000);
-    return () => window.clearTimeout(timer);
-  }, [status, errorCount]);
+  const [emailFallback, setEmailFallback] = useState("");
 
   const showError = () => {
-    setErrorCount((count) => count + 1);
     setStatus("error");
   };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
+    const data = new FormData(form);
+    const body = [
+      `Name: ${data.get("name")}`,
+      `Email: ${data.get("email")}`,
+      `Phone: ${data.get("phone") || "Not provided"}`,
+      `Company: ${data.get("company") || "Not provided"}`,
+      "",
+      `Message: ${data.get("message")}`,
+    ].join("\n");
+    setEmailFallback(`mailto:${CONTACT.email}?subject=${encodeURIComponent("New call request from Wise Work website")}&body=${encodeURIComponent(body)}`);
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
       showError();
@@ -67,7 +70,6 @@ export const BookingForm = () => {
     }
 
     setStatus("sending");
-    const data = new FormData(form);
     data.set("access_key", accessKey);
     data.set("subject", "New call request from Wise Work website");
     try {
@@ -129,7 +131,7 @@ export const BookingForm = () => {
           <p aria-live="polite" className="text-sm leading-relaxed empty:hidden">
             {status === "success" && <span className="text-green-800">Thanks! We’ve received your request and will email you to arrange the call.</span>}
             <AnimatePresence>
-              {status === "error" && <motion.span className="block text-red-700" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>There was a problem sending your request. Please try again after some time.</motion.span>}
+              {status === "error" && <motion.span className="block text-red-700" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>We couldn’t send your request automatically. Please try again or <a className="font-medium underline" href={emailFallback}>send it using your email app</a>.</motion.span>}
             </AnimatePresence>
           </p>
         </form>
