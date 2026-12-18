@@ -1,0 +1,33 @@
+{
+  "versionId": "d98546ee-9ce5-434c-a12b-29f482335ac8",
+  "chunks": [
+    {
+      "source_id": "SERVICES-07",
+      "content_hash": "fe0891c4cfdf978f79e874dd3438f3f885f9eaa03c780bb90ec7ab8cba13748b"
+    },
+    {
+      "source_id": "SERVICES-08",
+      "content_hash": "19c9cb172f17da1e23de829a1875f7c5dcd519ac289dd31e08d5466980c31dea"
+    },
+    {
+      "source_id": "SERVICES-09",
+      "content_hash": "280314143298f95e3274e14c8c23c9b4cf9579e91e0c3894870fff1cb122ab30"
+    },
+    {
+      "source_id": "ULTIMA-04",
+      "content_hash": "3a1ca7acc7459a09a30605ed103bed4eed85ab8979b32071096551f454e99610"
+    },
+    {
+      "source_id": "MIGRATE-04",
+      "content_hash": "b177d3d1bef208e7fac66afd051818a9d913633462ab1fe824820c8e7f53218f"
+    },
+    {
+      "source_id": "ISTRUCT-07",
+      "content_hash": "a1935cc9bc0a55b3c6f78989fbf47e4d7b37fb5fac884ea675bb2f27af92d62c"
+    },
+    {
+      "source_id": "MAESTRO-07",
+      "content_hash": "eeaf000cedb6f1d0f99b37d8a177d2cc8b2e46bb437bf48d9df5a6739a30df79"
+    }
+  ]
+}
