@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
-import { EASE_OUT_EXPO, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Founders } from "@/components/sections/Founders";
 import { Footprint } from "@/components/sections/Footprint";
 import { Recognition } from "@/components/sections/Recognition";
 import { Team } from "@/components/sections/Team";
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, Eyebrow } from "@/components/ui/Card";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ACADEMIC, CONTACT, FOUNDER, VISION } from "@/content/site";
+import { ACADEMIC, CONTACT, VISION } from "@/content/site";
 
 const Section = ({ children }: { children: React.ReactNode }) => (
   <section className="relative px-4 py-10 sm:px-8 sm:py-14 lg:px-16">
@@ -50,42 +50,7 @@ export const AboutPage = () => (
       </Stagger>
     </Section>
 
-    <Section>
-      <SectionHeading eyebrow="Leadership" title="Meet our founder" />
-      <Reveal className="grid w-full gap-6 rounded-xl border-2 border-line bg-white p-4 sm:p-6 md:grid-cols-[300px_1fr] lg:gap-10" amount={0.2}>
-        <motion.div
-          initial={{ clipPath: "inset(10% 10% 10% 10% round 8px)" }}
-          whileInView={{ clipPath: "inset(0% 0% 0% 0% round 8px)" }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 1.2, ease: EASE_OUT_EXPO }}
-          className="relative aspect-[555/700] w-full overflow-hidden rounded-lg bg-[#d9e9db]"
-        >
-          <Image src="/deck/founder-madhan-portrait.webp" alt={`Portrait of ${FOUNDER.name}`} fill sizes="300px" className="object-cover object-top" />
-        </motion.div>
-        <div className="flex flex-col gap-6 p-2 sm:p-4">
-          <div className="flex flex-col gap-2">
-            <h3 className="text-[26px] leading-[1.1] font-medium tracking-[-0.02em] text-ink sm:text-[30px]">{FOUNDER.name}</h3>
-            <p className="text-base text-muted">{FOUNDER.role}</p>
-          </div>
-          <div className="grid grid-cols-2 gap-4 border-y border-line py-5 sm:grid-cols-4">
-            {FOUNDER.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col gap-1">
-                <span className="font-mono text-[30px] leading-none font-medium text-ink">{stat.value}</span>
-                <span className="text-[13px] text-muted">{stat.label}</span>
-              </div>
-            ))}
-          </div>
-          <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-            {FOUNDER.credentials.map((item) => (
-              <li key={item} className="flex gap-2.5 text-[15px] leading-[1.4] text-ink-2">
-                <span className="mt-[7px] size-1.5 shrink-0 rounded-full bg-brand" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
-    </Section>
+    <Founders />
 
     <Team />
 
