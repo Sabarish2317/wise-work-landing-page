@@ -36,9 +36,9 @@ const LEADERS = [
   {
     name: "Yogesh Kumar",
     role: "Principal Architect",
-    photo: "/team/yogesh.png",
-    background: "Formerly HCL Infosystems",
-    details: ["13+ years in software and cloud", "Leads architecture for enterprise AI platforms"],
+    photo: "/team/Yogesh Kumar.png",
+    background: "Ex-HCL Infosystems, ITC Infotech",
+    details: ["13+ years of experience in datacenter administration, software engineering, cloud and enterprise technology", "Architecting and leading scalable, enterprise-grade AI platforms and solutions"],
   },
 ];
 
