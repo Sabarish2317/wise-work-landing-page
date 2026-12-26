@@ -4,10 +4,12 @@ import Image from "next/image";
 import {
   motion,
   useMotionValue,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionValue,
+  type PanInfo,
 } from "motion/react";
 import { useEffect, useState, type ComponentType, type ReactNode, type RefObject } from "react";
 import { EASE_OUT_EXPO } from "@/components/motion/Reveal";
@@ -250,27 +252,104 @@ export const FloatingWidgetRing = ({ sectionRef, widgets, slots = HOME_SLOTS }: 
   );
 };
 
+const DECK_INTERVAL_MS = 3400;
+const SWIPE_DISTANCE = 60;
+
 /**
- * Below xl there is no room beside the copy, so the widgets become a swipeable row under
- * the call to action. Cards stay upright and full width so their text never wraps awkwardly.
+ * Below xl there is no room beside the copy, so the widgets become a stacked deck under the
+ * call to action: one card in front, two peeking behind. It advances on its own like a story,
+ * can be swiped, and pauses while touched. Cards keep their 236px design width and are zoomed
+ * up a little so the small UI text stays readable.
  */
-export const CompactWidgetRow = ({ widgets }: { widgets: ComponentType[] }) => (
-  <div aria-hidden className="-mx-4 w-[calc(100%+2rem)] sm:-mx-8 sm:w-[calc(100%+4rem)] xl:hidden">
-    <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pt-2 pb-6 sm:scroll-px-8 sm:px-8 md:justify-center-safe">
-      {widgets.map((Content, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 1 + i * 0.1 }}
-          className="w-[236px] shrink-0 snap-start rounded-2xl border-[1.5px] border-line bg-white/90 p-3.5 text-left shadow-[0_14px_40px_-18px_rgb(28_116_250/0.35)]"
-        >
-          <Content />
-        </motion.div>
-      ))}
-    </div>
-  </div>
-);
+export const CompactWidgetRow = ({ widgets }: { widgets: ComponentType[] }) => {
+  const count = widgets.length;
+  const [front, setFront] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (paused || reduceMotion) return;
+    const timer = window.setInterval(() => setFront((current) => (current + 1) % count), DECK_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [paused, reduceMotion, count]);
+
+  const step = (direction: 1 | -1) => setFront((current) => (current + direction + count) % count);
+
+  const handleDragEnd = (_: unknown, info: PanInfo) => {
+    const swipe = info.offset.x + info.velocity.x * 0.2;
+    if (swipe < -SWIPE_DISTANCE) step(1);
+    else if (swipe > SWIPE_DISTANCE) step(-1);
+    setPaused(false);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1, ease: EASE_OUT_EXPO, delay: 1 }}
+      className="flex w-full flex-col items-center gap-4 xl:hidden"
+    >
+      <div
+        aria-hidden
+        className="relative h-[266px] w-[272px] md:h-[312px] md:w-[320px]"
+        onPointerDown={() => setPaused(true)}
+        onPointerUp={() => setPaused(false)}
+        onPointerCancel={() => setPaused(false)}
+      >
+        {widgets.map((Content, i) => {
+          const depth = (i - front + count) % count;
+          const isFront = depth === 0;
+          return (
+            <motion.div
+              key={i}
+              drag={isFront ? "x" : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.7}
+              onDragEnd={handleDragEnd}
+              initial={false}
+              animate={{
+                y: Math.min(depth, 2) * 16,
+                scale: 1 - Math.min(depth, 2) * 0.06,
+                rotate: isFront ? 0 : depth % 2 ? -3 : 3,
+                opacity: depth > 2 ? 0 : 1 - depth * 0.22,
+              }}
+              transition={{ type: "spring", stiffness: 240, damping: 30, mass: 0.9 }}
+              style={{ zIndex: count - depth }}
+              className={`absolute top-0 left-0 h-[196px] w-[236px] origin-top [zoom:1.15] md:[zoom:1.35] overflow-hidden rounded-2xl border-[1.5px] border-line bg-white p-3.5 text-left shadow-[0_18px_44px_-18px_rgb(28_116_250/0.45)] ${
+                isFront ? "cursor-grab touch-pan-y active:cursor-grabbing" : "pointer-events-none"
+              }`}
+            >
+              <motion.div
+                initial={false}
+                animate={{ opacity: isFront ? 1 : 0 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+              >
+                <Content />
+              </motion.div>
+            </motion.div>
+          );
+        })}
+      </div>
+      <div className="flex items-center gap-1.5">
+        {widgets.map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`Show card ${i + 1} of ${count}`}
+            onClick={() => setFront(i)}
+            className="flex h-6 items-center"
+          >
+            <span
+              className={`block h-1.5 rounded-full transition-[width,background-color] duration-500 ease-(--ease-out-expo) ${
+                i === front ? "w-6 bg-brand" : "w-1.5 bg-ink/20"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+    </motion.div>
+  );
+};
 
 export const HeroWidgets = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) => (
   <FloatingWidgetRing sectionRef={sectionRef} widgets={[InfraHealth, DocumentExtraction, PatentScore, MaestroChat]} />
