@@ -17,31 +17,47 @@ type WidgetProps = {
   delay: number;
   /** How strongly the card follows the pointer; negative values move against it. */
   depth: number;
-  /** Which way the card drifts as the hero scrolls away. */
+  /** Which side of the copy the card sits on: -1 left, 1 right. It only ever moves further that way. */
   drift: -1 | 1;
+  /** Whether the card sits above (-1) or below (1) the text it flanks. It only ever moves further that way. */
+  vertical: -1 | 1;
   pointerX: MotionValue<number>;
   pointerY: MotionValue<number>;
   scroll: MotionValue<number>;
   children: ReactNode;
 };
 
-/** Glass card that enters after the headline, floats, follows the pointer and drifts out on scroll. */
-const Widget = ({ className, delay, depth, drift, pointerX, pointerY, scroll, children }: WidgetProps) => {
-  const x = useTransform([pointerX, scroll], ([px, s]: number[]) => px * depth + s * drift * 90);
-  const y = useTransform([pointerY, scroll], ([py, s]: number[]) => py * depth - s * 40);
+/** Hover growth starts from the corner nearest the copy, so the card grows away from the text. */
+const GROW_FROM: Record<string, string> = {
+  "-1,-1": "origin-bottom-right",
+  "-1,1": "origin-bottom-left",
+  "1,-1": "origin-top-right",
+  "1,1": "origin-top-left",
+};
+
+/** Keeps a pointer offset on the card's own side of the copy, so it can never slide over the text. */
+const awayFromText = (offset: number, direction: -1 | 1) => (direction < 0 ? Math.min(offset, 0) : Math.max(offset, 0));
+
+/**
+ * Glass card that enters after the headline, floats, follows the pointer and drifts out on scroll.
+ * Every movement (pointer, float, scroll, hover growth) points away from the copy it surrounds.
+ */
+const Widget = ({ className, delay, depth, drift, vertical, pointerX, pointerY, scroll, children }: WidgetProps) => {
+  const x = useTransform([pointerX, scroll], ([px, s]: number[]) => awayFromText(px * depth, drift) + s * drift * 90);
+  const y = useTransform([pointerY, scroll], ([py, s]: number[]) => awayFromText(py * depth, vertical) + s * vertical * 40);
   const opacity = useTransform(scroll, [0, 0.7], [1, 0]);
 
   return (
     <motion.div style={{ x, y, opacity }} className={`pointer-events-auto absolute ${className}`}>
       <motion.div
-        initial={{ opacity: 0, y: 24, scale: 0.92, filter: "blur(8px)" }}
+        initial={{ opacity: 0, y: vertical * 24, scale: 0.92, filter: "blur(8px)" }}
         animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
         transition={{ duration: 1, ease: EASE_OUT_EXPO, delay }}
       >
         <motion.div
-          animate={{ y: [0, -7, 0] }}
+          animate={{ y: [0, vertical * 7, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: delay * 1.3 }}
-          className="w-[214px] rounded-2xl border-[1.5px] border-line bg-white/80 p-3.5 shadow-[0_18px_50px_-18px_rgb(28_116_250/0.35)] backdrop-blur-md transition-transform duration-500 ease-(--ease-out-expo) hover:scale-[1.03]"
+          className={`w-[214px] rounded-2xl border-[1.5px] border-line bg-white/80 p-3.5 shadow-[0_18px_50px_-18px_rgb(28_116_250/0.35)] backdrop-blur-md transition-transform duration-500 ease-(--ease-out-expo) hover:scale-[1.03] ${GROW_FROM[`${vertical},${drift}`]}`}
         >
           {children}
         </motion.div>
@@ -204,10 +220,10 @@ type WidgetSlot = { className: string; delay: number; depth: number; drift: -1 |
 
 /** Where the four cards sit relative to the copy column (whose top is the first pill in the hero). */
 const HOME_SLOTS: WidgetSlot[] = [
-  { className: "top-[-96px] right-[calc(50%+150px)]", delay: 1.1, depth: -14, drift: -1 },
-  { className: "top-[236px] right-[calc(50%+300px)]", delay: 1.35, depth: 18, drift: -1 },
-  { className: "top-[-96px] left-[calc(50%+150px)]", delay: 1.25, depth: 16, drift: 1 },
-  { className: "top-[246px] left-[calc(50%+300px)]", delay: 1.5, depth: -12, drift: 1 },
+  { className: "top-[-136px] right-[calc(50%+150px)]", delay: 1.1, depth: -14, drift: -1 },
+  { className: "top-[236px] right-[calc(50%+320px)]", delay: 1.35, depth: 18, drift: -1 },
+  { className: "top-[-136px] left-[calc(50%+150px)]", delay: 1.25, depth: 16, drift: 1 },
+  { className: "top-[246px] left-[calc(50%+320px)]", delay: 1.5, depth: -12, drift: 1 },
 ];
 
 type RingProps = {
@@ -242,7 +258,7 @@ export const FloatingWidgetRing = ({ sectionRef, widgets, slots = HOME_SLOTS }: 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 hidden text-left xl:block">
       {widgets.map((Content, i) => (
-        <Widget key={i} {...slots[i]} {...shared}>
+        <Widget key={i} {...slots[i]} vertical={i % 2 === 0 ? -1 : 1} {...shared}>
           <Content />
         </Widget>
       ))}

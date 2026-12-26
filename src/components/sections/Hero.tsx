@@ -38,7 +38,7 @@ export const Hero = () => {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-[640px] items-center justify-center overflow-hidden px-4 pt-32 pb-20 sm:min-h-[720px] sm:px-8 sm:pt-36 lg:min-h-[600px] lg:pt-32 lg:pb-16 xl:pt-48 xl:pb-28"
+      className="relative flex min-h-[640px] items-center justify-center overflow-hidden px-4 pt-32 pb-20 sm:min-h-[720px] sm:px-8 sm:pt-36 lg:min-h-[600px] lg:pt-32 lg:pb-16 xl:pt-[232px] xl:pb-28"
     >
       {/* Soft violet + blue glow from the design (Group 1000002575). */}
       <motion.div
