@@ -659,3 +659,28 @@ export const TEAM: TeamMember[] = [
     photo: "/team/Rohith P.png",
   },
 ];
+
+/** Service line 06 of the Services deck, shown as service 05 on the Services page. */
+export const CYBERSECURITY = {
+  number: "05",
+  title: "Cybersecurity Services",
+  summary: "SOC, response, testing and research: we watch your estate, contain incidents, test your defences and study the threats.",
+  capabilities: [
+    { icon: "shield", title: "Managed SOC", body: "SIEM, EDR and cloud alert triage, threat hunts and reporting." },
+    { icon: "alert", title: "Incident Response", body: "Containment, digital forensics and root-cause reports." },
+    { icon: "search", title: "Assess and Test", body: "Vulnerability assessment and penetration testing." },
+    { icon: "key", title: "Threat Research", body: "Malware analysis, reverse engineering and detection." },
+  ],
+  list: [
+    "Web and API Pentest",
+    "Infrastructure Pentest",
+    "Cloud and Identity Pentest",
+    "Malware Analysis",
+    "YARA and Sigma Rules",
+    "Threat Intelligence",
+    "Detection Engineering",
+  ],
+  assurances: ["Severity-based response targets", "Least-privilege access and secure evidence handling"],
+} as const;
+
+export type SecurityIcon = (typeof CYBERSECURITY.capabilities)[number]["icon"];
