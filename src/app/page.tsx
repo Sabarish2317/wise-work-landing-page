@@ -1,3 +1,4 @@
+import { EngineeringSecurity } from "@/components/sections/EngineeringSecurity";
 import { Faq } from "@/components/sections/Faq";
 import { Footprint } from "@/components/sections/Footprint";
 import { Founders } from "@/components/sections/Founders";
@@ -26,6 +27,7 @@ export default function Home() {
       <Products />
       <Services />
       <Offerings />
+      <EngineeringSecurity />
       {/* <Impact /> */}
       <Recognition />
       <Footprint />

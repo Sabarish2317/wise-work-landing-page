@@ -658,3 +658,66 @@ export const TEAM: TeamMember[] = [
     photo: "/team/Rohith P.png",
   },
 ];
+
+/** Service lines 02 and 06 from the Services deck, shown together on the home page. */
+export type ServiceLineIcon = "code" | "globe" | "gear" | "check" | "shield" | "alert" | "search" | "key";
+
+export type ServiceLine = {
+  number: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  capabilities: { icon: ServiceLineIcon; title: string; body: string }[];
+  listLabel: string;
+  list: string[];
+  assurances?: string[];
+};
+
+export const ENGINEERING_SECURITY: ServiceLine[] = [
+  {
+    number: "02",
+    eyebrow: "Product Engineering",
+    title: "Product and Software Engineering",
+    summary: "Build, modernize and test products, from first MVP to production releases.",
+    capabilities: [
+      { icon: "code", title: "Product Builds", body: "From concept and MVP to production releases." },
+      { icon: "globe", title: "Full-Stack Build", body: "Web, mobile and API development on modern stacks." },
+      { icon: "gear", title: "IT Consulting", body: "Architecture, modernization and technology planning." },
+      { icon: "check", title: "Test Engineering", body: "Test automation, performance and release readiness." },
+    ],
+    listLabel: "Typical work",
+    list: [
+      "MVP Builds",
+      "Platform Modernization",
+      "API and Integrations",
+      "UI and UX Engineering",
+      "Web and Mobile Apps",
+      "Code Review and Refactoring",
+      "Dedicated Product Pods",
+      "Sustenance and Support",
+    ],
+  },
+  {
+    number: "06",
+    eyebrow: "Cybersecurity",
+    title: "Cybersecurity Services",
+    summary: "SOC, incident response, testing and research, run by security researchers.",
+    capabilities: [
+      { icon: "shield", title: "Managed SOC", body: "SIEM, EDR and cloud alert triage, threat hunts and reporting." },
+      { icon: "alert", title: "Incident Response", body: "Containment, digital forensics and root-cause reports." },
+      { icon: "search", title: "Assess and Test", body: "Vulnerability assessment and penetration testing." },
+      { icon: "key", title: "Threat Research", body: "Malware analysis, reverse engineering and detection." },
+    ],
+    listLabel: "Capabilities",
+    list: [
+      "Web and API Pentest",
+      "Infrastructure Pentest",
+      "Cloud and Identity Pentest",
+      "Malware Analysis",
+      "YARA and Sigma Rules",
+      "Threat Intelligence",
+      "Detection Engineering",
+    ],
+    assurances: ["Severity-based response targets", "Least-privilege access and secure evidence handling"],
+  },
+];
