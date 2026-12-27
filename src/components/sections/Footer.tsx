@@ -22,6 +22,7 @@ const LINK_GROUPS = [
     links: [
       { label: "AI and IT Services", href: "/services" },
       { label: "Patent Gym™", href: "/patent-gym" },
+      { label: "Cybersecurity", href: "/cybersecurity" },
       { label: "About Wise Work", href: "/about" },
       { label: "Proven Impact", href: "/#impact" },
     ],

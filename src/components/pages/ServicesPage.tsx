@@ -46,8 +46,8 @@ const CybersecuritySection = () => (
             <Button href="/book-a-call" withPhone>
               Talk to our security team
             </Button>
-            <Button href="/services/cybersecurity" variant="light">
-              Explore security services <span aria-hidden>↗</span>
+            <Button href="/cybersecurity" variant="light">
+              Explore security services <span aria-hidden>→</span>
             </Button>
           </div>
         </div>
