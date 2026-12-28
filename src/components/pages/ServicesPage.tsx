@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Card, CARD_GRADIENT, Eyebrow } from "@/components/ui/Card";
 import { PageHero } from "@/components/ui/PageHero";
@@ -17,7 +16,6 @@ const INFRASTRUCTURE_SERVICES = [
   { title: "Asset allocation and returns", body: "Ticket-based allocation, return tracking, quality checks and daily inventory reports.", icon: "/figma/icon-transfer-blue.svg" },
   { title: "Laptop refurbishment", body: "Deep cleaning, OS and driver setup, part replacement and swap repair.", icon: "/figma/icon-automated.svg" },
 ];
-import { INDUSTRIES, SERVICE_EXTRAS, SERVICE_PILLARS } from "@/content/site";
 
 // Crop each logo from the existing technology artwork to remove its built-in whitespace.
 const technologyLogos = [
@@ -190,12 +188,6 @@ export const ServicesPage = () => (
               <div key={copy} aria-hidden="true" className="flex shrink-0 items-center gap-4 pr-4 sm:gap-6 sm:pr-6">
                 {technologyLogos.map(([x, row, width]) => (
                   <span key={`${row}-${x}`} className="block h-[65px] shrink-0 bg-no-repeat" style={{ width: width * 0.65, backgroundImage: "url('/deck/tech-stack.webp')", backgroundSize: "858px 390px", backgroundPosition: `-${x * 0.65}px -${row * 65}px` }} />
-              <div key={copy} aria-hidden="true" className="flex shrink-0 items-center">
-                {[0, 1, 2, 3, 4].map((row) => (
-                  <div key={row} className="relative h-[76px] w-[1003px] shrink-0 overflow-hidden">
-                    {row === 1 && <div aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-0.5 bg-white" />}
-                    <Image src="/deck/tech-stack.webp" alt="" width={1320} height={600} className="absolute left-0 h-auto w-full max-w-none" style={{ top: `-${row * 76}px` }} />
-                  </div>
                 ))}
               </div>
             ))}
