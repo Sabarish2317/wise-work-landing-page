@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
-import { EASE_OUT_EXPO, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Card, CARD_GRADIENT, Eyebrow } from "@/components/ui/Card";
 import { PageHero } from "@/components/ui/PageHero";
 import { SecurityIconGlyph, SocConsole } from "@/components/ui/SecurityArt";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CYBERSECURITY, EMAIL_CASE, INDUSTRIES, MENTORA_CASE, SERVICE_EXTRAS, SERVICE_PILLARS, TECH_GROUPS } from "@/content/site";
+import { CYBERSECURITY, INDUSTRIES, SERVICE_EXTRAS, SERVICE_PILLARS } from "@/content/site";
 
 const Section = ({ children }: { children: React.ReactNode }) => (
   <section className="relative px-4 py-10 sm:px-8 sm:py-14 lg:px-16">
@@ -30,7 +29,6 @@ const CybersecuritySection = () => (
             <span className="flex size-12 items-center justify-center rounded-xl bg-white shadow-[var(--shadow-chip)]">
               <Image src="/figma/icon-shield.svg" alt="" width={24} height={24} />
             </span>
-            <span className="font-mono text-sm text-muted">{CYBERSECURITY.number}</span>
           </div>
           <h2 className="text-[28px] leading-[1.1] font-medium tracking-[-0.02em] text-ink sm:text-[36px]">{CYBERSECURITY.title}</h2>
           <p className="text-base leading-[1.5] text-muted sm:text-[17px]">{CYBERSECURITY.summary}</p>
@@ -43,9 +41,6 @@ const CybersecuritySection = () => (
             ))}
           </ul>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button href="/book-a-call" withPhone>
-              Talk to our security team
-            </Button>
             <Button href="/cybersecurity" variant="light">
               Explore security services <span aria-hidden>→</span>
             </Button>
@@ -70,16 +65,6 @@ const CybersecuritySection = () => (
         ))}
       </Stagger>
 
-      <div className="flex flex-col gap-3">
-        <Eyebrow>Capabilities</Eyebrow>
-        <ul className="flex flex-wrap gap-2">
-          {CYBERSECURITY.list.map((item) => (
-            <li key={item} className="rounded-full border border-line bg-white px-3.5 py-1.5 text-[14px] text-ink">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
     </Reveal>
   </section>
 );
@@ -93,9 +78,6 @@ export const ServicesPage = () => (
     >
       <Button href="/book-a-call" withPhone>
         Book a call
-      </Button>
-      <Button href="#cases" variant="light">
-        See our work <span className="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
       </Button>
     </PageHero>
 
@@ -118,6 +100,11 @@ export const ServicesPage = () => (
           </StaggerItem>
         ))}
       </Stagger>
+    </Section>
+
+    <CybersecuritySection />
+
+    <Section>
       <Reveal className="flex w-full flex-col items-center gap-5">
         <Eyebrow>Also delivering</Eyebrow>
         <ul className="flex max-w-[900px] flex-wrap justify-center gap-2">
@@ -130,125 +117,16 @@ export const ServicesPage = () => (
       </Reveal>
     </Section>
 
-    <CybersecuritySection />
-
-    <section id="cases" className="relative scroll-mt-24 px-4 py-10 sm:px-8 sm:py-14 lg:px-16">
-      <div className="mx-auto flex max-w-[1169px] flex-col items-center gap-10">
-        <SectionHeading eyebrow="In Production" title="Client use cases" />
-
-        <Reveal className="w-full" amount={0.15}>
-          <Card className="flex flex-col gap-8 p-6 sm:p-10">
-            <div className="flex flex-wrap items-start justify-between gap-6">
-              <div className="flex max-w-[620px] flex-col gap-3">
-                <Eyebrow>
-                  {EMAIL_CASE.client} · {EMAIL_CASE.partner}
-                </Eyebrow>
-                <h3 className="text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-ink sm:text-[30px]">{EMAIL_CASE.title}</h3>
-                <p className="text-base leading-[1.5] text-muted">{EMAIL_CASE.body}</p>
-              </div>
-              <Image src="/deck/client-trianz.webp" alt="Trianz" width={410} height={260} className="h-14 w-auto" />
-            </div>
-            {/* Phones: one block per metric instead of a sideways-scrolling table. */}
-            <dl className="flex flex-col gap-3 sm:hidden">
-              {EMAIL_CASE.rows.map((row) => (
-                <div key={row.metric} className="rounded-xl border-2 border-line bg-white p-4">
-                  <dt className="font-mono text-[12px] font-medium tracking-[0.04em] text-muted uppercase">{row.metric}</dt>
-                  <dd className="mt-3 grid grid-cols-3 gap-2">
-                    {row.values.map((value, i) => (
-                      <span key={i} className="flex flex-col gap-1">
-                        <span className="text-[11px] leading-tight text-muted">{EMAIL_CASE.columns[i]}</span>
-                        <span
-                          className={`font-mono text-[15px] leading-tight ${i === 2 ? "font-medium text-brand" : i === 1 ? "text-muted line-through decoration-bad/40" : "text-ink"}`}
-                        >
-                          {value}
-                        </span>
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <div className="no-scrollbar hidden overflow-x-auto rounded-xl border-2 border-line bg-white sm:block">
-              <table className="w-full min-w-[560px] border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-line">
-                    <th scope="col" className="px-5 py-4 font-mono text-[13px] font-medium tracking-[0.04em] text-muted uppercase">
-                      Metric
-                    </th>
-                    {EMAIL_CASE.columns.map((column, i) => (
-                      <th key={column} scope="col" className={`px-5 py-4 text-sm font-medium ${i === 2 ? "bg-brand/[0.06] text-brand" : "text-ink"}`}>
-                        {column}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {EMAIL_CASE.rows.map((row) => (
-                    <tr key={row.metric} className="border-b border-line last:border-0">
-                      <th scope="row" className="px-5 py-4 text-[15px] font-normal text-ink">
-                        {row.metric}
-                      </th>
-                      {row.values.map((value, i) => (
-                        <td
-                          key={i}
-                          className={`px-5 py-4 font-mono text-[17px] ${i === 2 ? "bg-brand/[0.06] font-medium text-brand" : i === 1 ? "text-muted line-through decoration-bad/40" : "text-ink"}`}
-                        >
-                          {value}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-[14px] leading-[1.45] text-muted">Built on {EMAIL_CASE.stack}</p>
-          </Card>
-        </Reveal>
-
-        <Reveal className="w-full" amount={0.15}>
-          <Card className="flex flex-col gap-8 p-6 sm:p-10">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <h3 className="max-w-[560px] text-[26px] leading-[1.15] font-medium tracking-[-0.02em] text-ink sm:text-[30px]">{MENTORA_CASE.title}</h3>
-              <Image src={MENTORA_CASE.logo} alt={MENTORA_CASE.client} width={129} height={137} className="h-14 w-auto" />
-            </div>
-            <ol className="grid gap-6 md:grid-cols-3">
-              {MENTORA_CASE.points.map((point, i) => (
-                <li key={point.title} className="flex flex-col gap-2 border-t border-line pt-4">
-                  <span className="font-mono text-sm text-brand">
-                    {String(i + 1).padStart(2, "0")} · {point.title}
-                  </span>
-                  <p className="text-[15px] leading-[1.5] text-ink-2/90">{point.body}</p>
-                </li>
-              ))}
-            </ol>
-          </Card>
-        </Reveal>
-      </div>
-    </section>
-
     <Section>
       <SectionHeading eyebrow="Technologies" title="Fast, scalable and secure" description="The stack we build with across backend, frontend, AI, data and cloud." />
       <Reveal className="flex w-full flex-col items-center gap-6" amount={0.2}>
-        <ul className="flex flex-wrap justify-center gap-2">
-          {TECH_GROUPS.map((group, i) => (
-            <motion.li
-              key={group}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05, duration: 0.6, ease: EASE_OUT_EXPO }}
-              className="rounded-full bg-brand px-4 py-2 text-[15px] font-medium text-white"
-            >
-              {group}
-            </motion.li>
-          ))}
-        </ul>
         <div aria-label="Technologies including Django, Node.js, React, PyTorch, OpenAI and Azure" className="group w-full overflow-hidden rounded-xl border-2 border-line bg-white py-4 motion-reduce:overflow-x-auto">
           <div className="flex w-max animate-marquee [animation-direction:reverse] [animation-duration:90s] group-hover:[animation-play-state:paused]">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden="true" className="flex shrink-0 items-center">
                 {[0, 1, 2, 3, 4].map((row) => (
                   <div key={row} className="relative h-[76px] w-[1003px] shrink-0 overflow-hidden">
+                    {row === 1 && <div aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-0.5 bg-white" />}
                     <Image src="/deck/tech-stack.webp" alt="" width={1320} height={600} className="absolute left-0 h-auto w-full max-w-none" style={{ top: `-${row * 76}px` }} />
                   </div>
                 ))}

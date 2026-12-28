@@ -34,7 +34,7 @@ const OFFERS = [
     title: ["Cybersecurity", "Services"],
     body: "Managed SOC, incident response, penetration testing and threat research to keep your systems secure.",
     tags: ["Managed SOC", "Pentest", "Forensics"],
-    href: "/services#cybersecurity",
+    href: "/cybersecurity",
     icon: "/figma/icon-shield.svg",
     glow: "linear-gradient(90deg, #8fd3ff 0%, #66a3ff 50%, #94ecc4 100%)",
   },
