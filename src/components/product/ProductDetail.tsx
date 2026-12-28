@@ -53,13 +53,6 @@ const Steps = ({ product }: { product: Product }) => (
         <StaggerItem key={step.title}>
           <Card className="group relative flex h-full flex-col gap-3 overflow-hidden p-6 transition-transform duration-500 hover:-translate-y-1">
             <span className="font-mono text-2xl font-medium text-ink">{String(i + 1).padStart(2, "0")}</span>
-            <motion.span
-              className="h-[3px] w-10 origin-left rounded-full bg-brand"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.2 + i * 0.1 }}
-            />
             <h3 className="mt-6 text-xl leading-[1.15] font-medium tracking-[-0.01em] text-ink">{step.title}</h3>
             <p className="text-[15px] leading-[1.45] text-muted">{step.body}</p>
           </Card>
@@ -156,7 +149,6 @@ const Roi = ({ product }: { product: Product }) => (
                   ✓
                 </span>
               )}
-              <span className="h-[3px] w-8 rounded-full bg-brand" />
               <span className="text-[15px] leading-[1.4] text-ink-2">{driver.label}</span>
             </Card>
           </StaggerItem>

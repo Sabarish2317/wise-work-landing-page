@@ -721,3 +721,81 @@ export const ENGINEERING_SECURITY: ServiceLine[] = [
     assurances: ["Severity-based response targets", "Least-privilege access and secure evidence handling"],
   },
 ];
+
+/** Service line 06 of the Services deck, shown as service 05 on the Services page. */
+export const CYBERSECURITY = {
+  number: "05",
+  title: "Cybersecurity Services",
+  summary: "SOC, response, testing and research: we watch your estate, contain incidents, test your defences and study the threats.",
+  capabilities: [
+    { icon: "shield", title: "Managed SOC", body: "SIEM, EDR and cloud alert triage, threat hunts and reporting." },
+    { icon: "alert", title: "Incident Response", body: "Containment, digital forensics and root-cause reports." },
+    { icon: "search", title: "Assess and Test", body: "Vulnerability assessment and penetration testing." },
+    { icon: "key", title: "Threat Research", body: "Malware analysis, reverse engineering and detection." },
+  ],
+  list: [
+    "Web and API Pentest",
+    "Infrastructure Pentest",
+    "Cloud and Identity Pentest",
+    "Malware Analysis",
+    "YARA and Sigma Rules",
+    "Threat Intelligence",
+    "Detection Engineering",
+  ],
+  assurances: ["Severity-based response targets", "Least-privilege access and secure evidence handling"],
+} as const;
+
+export type SecurityIcon = (typeof CYBERSECURITY.capabilities)[number]["icon"];
+
+/** /cybersecurity page. Service line 06, engagement models and delivery path from the Services deck. */
+export const SECURITY_PAGE = {
+  intro:
+    "Managed SOC, incident response, penetration testing and threat research from one team, led by researchers in cloud and AI security.",
+  stats: [
+    { value: "4", label: "Security disciplines" },
+    { value: "7", label: "Testing and research capabilities" },
+    { value: "23+", label: "Years in cloud security leadership" },
+  ],
+  capabilities: [
+    { title: "Web and API Pentest", body: "Authorized testing of web applications and APIs, with findings ranked by severity." },
+    { title: "Infrastructure Pentest", body: "Networks, servers and internal systems tested for exploitable weaknesses." },
+    { title: "Cloud and Identity Pentest", body: "Cloud configuration, IAM roles and identity paths checked for privilege risks." },
+    { title: "Malware Analysis", body: "Samples taken apart through static and dynamic analysis and reverse engineering." },
+    { title: "YARA and Sigma Rules", body: "Detection rules written from our research and tuned for your SIEM and EDR." },
+    { title: "Threat Intelligence", body: "Context on the actors and techniques that matter for your sector." },
+    { title: "Detection Engineering", body: "New detections built, tested and tuned to cut noise in your SOC." },
+  ],
+  engagements: [
+    { title: "Managed Services", body: "Ongoing SOC run, support and improvement under agreed service levels." },
+    { title: "Fixed-Scope Work", body: "Assessments and pentests with defined outcomes, milestones and acceptance criteria." },
+    { title: "Dedicated Teams", body: "Wise Work security engineers working as an extension of your team." },
+    { title: "Co-Build", body: "Shared investment and joint delivery, as in our DXC work." },
+  ],
+  path: [
+    { title: "Discover", body: "Understand your environment, risks and priorities." },
+    { title: "Scope", body: "Agree objectives, authorized targets and deliverables." },
+    { title: "Deliver", body: "Run the monitoring, testing or response work." },
+    { title: "Improve", body: "Review findings and plan the fixes with your team." },
+  ],
+  principles: [
+    { title: "Severity-Based Response Targets", body: "Response times are agreed by severity before work starts." },
+    { title: "Least-Privilege Access", body: "We ask only for the access each task needs, and hand it back after." },
+    { title: "Secure Evidence Handling", body: "Logs, samples and forensic images are kept under chain of custody." },
+    { title: "Confidentiality and NDAs", body: "Every engagement is covered by confidentiality terms and NDAs." },
+    { title: "Your Tools and Standards", body: "We work inside your SIEM, EDR, ticketing and reporting standards." },
+  ],
+  leaders: [
+    {
+      name: "Dr. Madhan Kumar Srinivasan",
+      role: "Founder and CEO",
+      photo: "/figma/founder-madhan.png",
+      points: ["Security researcher in cloud and AI security", "Creator of Cloud AI at Accenture", "Ex-Accenture and Infosys"],
+    },
+    {
+      name: "Dr. Revathy Padmanaban",
+      role: "Co-founder and CTO",
+      photo: "/team/revathy.png",
+      points: ["23+ years in AI, big data and cloud security", "PepsiCo Global CIO Award", "Ex-PepsiCo, TCS, Cognizant and Infosys"],
+    },
+  ],
+};

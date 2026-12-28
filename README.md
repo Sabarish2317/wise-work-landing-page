@@ -52,3 +52,7 @@ All motion respects `prefers-reduced-motion`. The site is light mode only, as in
 - Client logos in `public/deck/clients/` were cut from the deck's logo wall.
 - Social links in the footer point to the platforms' home pages until real profile URLs are added.
 - The **Our Team** section (`TEAM` in `src/content/site.ts`) is placeholder data: "Full Name" entries with illustrated avatars. Replace the names, bios and LinkedIn links, and add a `photo` path to show a real portrait.
+
+## AI assistant
+
+See [chatbot setup and rollout](docs/chatbot-setup.md) for the private knowledge workflow, required server configuration, and staging checks.

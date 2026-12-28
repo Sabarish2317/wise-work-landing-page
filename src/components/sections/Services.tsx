@@ -6,6 +6,7 @@ import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import type { PointerEvent } from "react";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+import { Radar } from "@/components/ui/SecurityArt";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { INDUSTRIES, PRODUCTS } from "@/content/site";
 
@@ -27,6 +28,15 @@ const OFFERS = [
     href: "/services",
     icon: "/figma/icon-automated.svg",
     glow: "linear-gradient(90deg, #90c0ff 0%, #66a3ff 50%, #8f8cff 100%)",
+  },
+  {
+    eyebrow: "SOC, Response and Testing",
+    title: ["Cybersecurity", "Services"],
+    body: "Managed SOC, incident response, penetration testing and threat research to keep your systems secure.",
+    tags: ["Managed SOC", "Pentest", "Forensics"],
+    href: "/cybersecurity",
+    icon: "/figma/icon-shield.svg",
+    glow: "linear-gradient(90deg, #8fd3ff 0%, #66a3ff 50%, #94ecc4 100%)",
   },
   {
     eyebrow: "Patent Tech Consulting",
@@ -86,7 +96,28 @@ const PatentVisual = () => (
   </div>
 );
 
-const VISUALS = [ProductsVisual, ServicesVisual, PatentVisual];
+/** Radar sweep beside two status chips. */
+const SecurityVisual = () => (
+  <div className="flex items-center gap-3">
+    <Radar className="size-[78px]" />
+    <div className="flex flex-col gap-1.5">
+      {[
+        { tone: "bg-good", label: "Threat contained" },
+        { tone: "bg-brand", label: "24/7 monitoring" },
+      ].map((chip) => (
+        <span
+          key={chip.label}
+          className="flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 text-[11.5px] font-medium whitespace-nowrap text-ink shadow-[0_6px_16px_-8px_rgb(28_116_250/0.35)]"
+        >
+          <span className={`size-1.5 rounded-full ${chip.tone}`} />
+          {chip.label}
+        </span>
+      ))}
+    </div>
+  </div>
+);
+
+const VISUALS = [ProductsVisual, ServicesVisual, SecurityVisual, PatentVisual];
 
 type OfferCardProps = (typeof OFFERS)[number] & { featured: boolean; index: number };
 
@@ -176,13 +207,13 @@ export const Services = () => (
       <SectionHeading
         eyebrow="What We Offer"
         title="Products, Services and Patent Gym™"
-        description="An AI-native innovation company: we build enterprise products, deliver engineering services and turn ideas into patents."
+        description="An AI-native innovation company: we build enterprise products, deliver engineering and security services and turn ideas into patents."
       />
 
-      <Stagger className="grid w-full gap-5 md:grid-cols-2 md:[&>*:last-child]:col-span-2 lg:grid-cols-3 lg:gap-6 lg:[&>*:last-child]:col-span-1" stagger={0.12}>
+      <Stagger className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4" stagger={0.1}>
         {OFFERS.map((offer, index) => (
-          <StaggerItem key={offer.eyebrow} className="h-full">
-            <OfferCard {...offer} index={index} featured={index === OFFERS.length - 1} />
+          <StaggerItem key={offer.eyebrow} className="h-full min-w-0">
+            <OfferCard {...offer} index={index} featured={offer.href === "/patent-gym"} />
           </StaggerItem>
         ))}
       </Stagger>

@@ -237,8 +237,7 @@ export const PatentGymPage = () => (
         {PATENT_GYM.principles.map((principle) => (
           <StaggerItem key={principle.title}>
             <Card className="flex h-full flex-col gap-2 p-5">
-              <span className="h-[3px] w-8 rounded-full bg-brand" />
-              <h3 className="mt-3 text-lg leading-[1.15] font-medium text-ink">
+              <h3 className="text-lg leading-[1.15] font-medium text-ink">
                 {principle.title}
               </h3>
               <p className="text-[14px] leading-[1.45] text-muted">

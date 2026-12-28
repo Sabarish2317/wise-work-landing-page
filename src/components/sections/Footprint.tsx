@@ -139,13 +139,6 @@ export const Footprint = () => {
               <span className="font-mono text-[32px] leading-[1.2] font-medium tracking-[0.04em] text-ink">
                 {stat.label === "Founded" ? stat.value : <CountUp to={stat.value} suffix={stat.suffix} />}
               </span>
-              <motion.span
-                className="h-[3px] w-[44.6px] origin-center rounded-full bg-brand"
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 0.9, ease: EASE_OUT_EXPO }}
-              />
               <span className="text-center text-base leading-[1.2] font-medium tracking-[0.04em] text-ink">{stat.label}</span>
             </StaggerItem>
           ))}

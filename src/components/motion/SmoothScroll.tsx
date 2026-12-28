@@ -14,6 +14,11 @@ export const SmoothScroll = ({ children }: SmoothScrollProps) => {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -88 } });
+    const handleChatScrollLock = (event: Event) => {
+      if ((event as CustomEvent<boolean>).detail) lenis.stop();
+      else lenis.start();
+    };
+    window.addEventListener("wise-work:chat-scroll-lock", handleChatScrollLock);
     let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
       frame = requestAnimationFrame(raf);
@@ -21,6 +26,7 @@ export const SmoothScroll = ({ children }: SmoothScrollProps) => {
 
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("wise-work:chat-scroll-lock", handleChatScrollLock);
       lenis.destroy();
     };
   }, []);
