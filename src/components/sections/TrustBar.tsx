@@ -24,7 +24,6 @@ export const TrustBar = () => (
             <span className="font-mono text-[36px] leading-none font-medium tracking-[0.02em] text-ink sm:text-[48px]">
               <CountUp to={stat.value} suffix={stat.suffix} />
             </span>
-            <span className="h-[3px] w-10 rounded-full bg-brand" />
             <span className="text-[15px] leading-[1.25] text-muted sm:text-base">{stat.label}</span>
           </StaggerItem>
         ))}

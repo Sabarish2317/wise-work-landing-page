@@ -93,7 +93,7 @@ export const HardwareServicesPage = () => (
           { title: "Diagnose and repair", body: "Verify the device, diagnose the fault and replace parts using ESD protection." },
           { title: "Validate and document", body: "Run diagnostics, record evidence and obtain customer sign-off." },
           { title: "Close and return", body: "Update the service case and return defective parts with the required documentation." },
-        ].map((step) => <StaggerItem key={step.title}><Card className="flex h-full flex-col gap-3 p-6"><span className="h-1 w-8 rounded-full bg-brand" /><h3 className="mt-2 text-lg font-medium text-ink">{step.title}</h3><p className="text-[15px] leading-[1.5] text-muted">{step.body}</p></Card></StaggerItem>)}
+        ].map((step, i) => <StaggerItem key={step.title}><Card className="flex h-full flex-col gap-3 p-6"><span className="flex size-10 items-center justify-center rounded-xl bg-[#f0f2f5] font-mono text-sm font-medium text-ink-2">{String(i + 1).padStart(2, "0")}</span><h3 className="mt-2 text-lg font-medium text-ink">{step.title}</h3><p className="text-[15px] leading-[1.5] text-muted">{step.body}</p></Card></StaggerItem>)}
       </Stagger>
       <p className="max-w-[780px] text-center text-[15px] leading-[1.5] text-muted">Our OEM onsite service includes support for Lenovo and Dell, following the applicable service processes.</p>
     </Section>
@@ -111,7 +111,7 @@ export const HardwareServicesPage = () => (
     <Section>
       <SectionHeading eyebrow="Laptop Refurbishment" title="Choose the right level of care" description="From a thorough clean to component repair, each service is tailored to the condition of the laptop." />
       <Stagger className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
-        {refurbishment.map((item) => <StaggerItem key={item.title}><Card className="flex h-full flex-col gap-3 p-6"><span className="h-1 w-8 rounded-full bg-brand" /><h3 className="mt-2 text-xl leading-[1.2] font-medium text-ink">{item.title}</h3><p className="text-[15px] leading-[1.5] text-muted">{item.body}</p></Card></StaggerItem>)}
+        {refurbishment.map((item, i) => <StaggerItem key={item.title}><Card className="flex h-full flex-col gap-3 p-6"><span className="flex size-10 items-center justify-center rounded-xl bg-[#f0f2f5] font-mono text-sm font-medium text-ink-2">{String(i + 1).padStart(2, "0")}</span><h3 className="mt-2 text-xl leading-[1.2] font-medium text-ink">{item.title}</h3><p className="text-[15px] leading-[1.5] text-muted">{item.body}</p></Card></StaggerItem>)}
       </Stagger>
     </Section>
 

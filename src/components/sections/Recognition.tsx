@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { EASE_OUT_EXPO, Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Eyebrow } from "@/components/ui/Card";
 import { RECOGNITION } from "@/content/site";
 
@@ -53,13 +53,6 @@ export const Recognition = () => {
             {RECOGNITION.stats.map((stat) => (
               <StaggerItem key={stat.label} className="flex flex-col gap-1">
                 <span className="font-mono text-[32px] leading-none font-medium text-ink">{stat.value}</span>
-                <motion.span
-                  className="my-1 h-[3px] w-8 origin-left rounded-full bg-brand"
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.8, ease: EASE_OUT_EXPO, delay: 0.3 }}
-                />
                 <span className="text-[14px] leading-[1.35] text-muted">{stat.label}</span>
               </StaggerItem>
             ))}
