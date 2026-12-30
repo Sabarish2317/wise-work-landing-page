@@ -594,7 +594,6 @@ export const FAQS = [
 export const NAV_LINKS = [
   { label: "Products", href: "/#products" },
   { label: "Services", href: "/services" },
-  { label: "Patent Gym™", href: "/patent-gym" },
   { label: "About", href: "/about" },
 ];
 

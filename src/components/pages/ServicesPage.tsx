@@ -58,7 +58,7 @@ const CybersecuritySection = () => (
             ))}
           </ul>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Button href="/cybersecurity" variant="light">
+            <Button href="/cybersecurity" className="whitespace-normal text-center">
               Explore security services <span aria-hidden>→</span>
             </Button>
           </div>
@@ -86,12 +86,14 @@ const CybersecuritySection = () => (
   </section>
 );
 
-export const ServicesPage = () => (
+export const ServicesPage = ({ includeOtherServices = true }: { includeOtherServices?: boolean }) => (
   <main className="relative overflow-x-clip">
     <PageHero
       eyebrow="We Make It Smarter"
-      title={["End-to-End AI", "and IT Services"]}
-      body="IT consulting, cloud services, AI and ML solutions and process automation, delivered at scale and speed by the team behind our own platforms."
+      title={includeOtherServices ? ["Services Built for", "Your Business"] : ["End-to-End AI", "and IT Services"]}
+      body={includeOtherServices
+        ? "From AI and IT to cybersecurity and infrastructure support, we help businesses build, protect and modernize their operations."
+        : "IT consulting, cloud services, AI and ML solutions and process automation, delivered at scale and speed by the team behind our own platforms."}
     >
       <Button href="/book-a-call" withPhone>
         Book a call
@@ -119,6 +121,7 @@ export const ServicesPage = () => (
       </Stagger>
     </Section>
 
+    {includeOtherServices && <>
     <CybersecuritySection />
 
     <Section>
@@ -128,7 +131,7 @@ export const ServicesPage = () => (
             <Eyebrow className="text-brand">Infrastructure and lifecycle</Eyebrow>
             <h2 className="max-w-[420px] text-[32px] leading-[1.08] font-medium tracking-[-0.03em] text-ink sm:text-[42px]">IT hardware services</h2>
             <p className="max-w-[400px] text-base leading-[1.6] text-muted sm:text-[17px]">Support for servers, networking equipment, laptops and desktops throughout their lifecycle.</p>
-            <Button href="/hardware-services" variant="light">Explore IT hardware services <span aria-hidden>→</span></Button>
+            <Button href="/hardware-services" className="whitespace-normal text-center">Explore IT hardware services <span aria-hidden>→</span></Button>
             <div aria-hidden="true" className="mt-2 w-full max-w-[400px] overflow-hidden rounded-xl border border-[#dce8f7] bg-white/70 p-4 sm:p-5">
               <svg viewBox="0 0 360 190" fill="none" className="h-auto w-full">
                 <rect x="1" y="1" width="358" height="188" rx="14" fill="#F7FAFF" stroke="#E2EBF8" />
@@ -165,6 +168,8 @@ export const ServicesPage = () => (
         </div>
       </Reveal>
     </Section>
+
+    </>}
 
     <Section>
       <Reveal className="flex w-full flex-col items-center gap-5">

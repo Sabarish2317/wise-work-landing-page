@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ServicesPage } from "@/components/pages/ServicesPage";
 
 export const metadata: Metadata = {
-  title: "AI and IT Services",
-  description: "IT consulting, cloud services, AI and ML solutions and process automation, delivered at scale and speed.",
+  title: "Our Services",
+  description: "Explore AI and IT services, cybersecurity, and infrastructure and hardware support from Wise Work.",
 };
 
 export default function Page() {

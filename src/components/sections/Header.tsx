@@ -6,7 +6,17 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 import { EASE_OUT_EXPO } from "@/components/motion/Reveal";
-import { NAV_LINKS } from "@/content/site";
+import { NAV_LINKS, PRODUCTS } from "@/content/site";
+
+const dropdowns: Record<string, { label: string; href: string }[]> = {
+  Products: PRODUCTS.map((product) => ({ label: product.name, href: `/products/${product.slug}` })),
+  Services: [
+    { label: "AI and IT Services", href: "/it-services" },
+    { label: "Infrastructure and Hardware Services", href: "/hardware-services" },
+    { label: "Cybersecurity Services", href: "/cybersecurity" },
+    { label: "Patent Gym™", href: "/patent-gym" },
+  ],
+};
 
 const isActive = (pathname: string, href: string) =>
   href.startsWith("/#") ? false : pathname === href || pathname.startsWith(`${href}/`);
@@ -15,6 +25,7 @@ export const Header = () => {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [closedDropdown, setClosedDropdown] = useState<string | null>(null);
   const pathname = usePathname();
 
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
@@ -41,10 +52,12 @@ export const Header = () => {
         <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.href);
+            const items = dropdowns[link.label];
             return (
+              <div key={link.href} className="group relative" onMouseEnter={() => setClosedDropdown(null)} onMouseLeave={() => setClosedDropdown(link.label)} onFocus={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setClosedDropdown(null); }}>
               <Link
-                key={link.href}
                 href={link.href}
+                onClick={() => setClosedDropdown(link.label)}
                 aria-current={active ? "page" : undefined}
                 className={`rounded-full px-3.5 py-2 text-[15px] whitespace-nowrap transition-colors duration-300 hover:bg-black/[0.04] hover:text-ink ${
                   active ? "bg-black/[0.05] text-ink" : "text-ink/70"
@@ -52,6 +65,18 @@ export const Header = () => {
               >
                 {link.label}
               </Link>
+              {items && (
+                <div className={`invisible absolute top-full left-0 w-64 pt-2 opacity-0 transition-opacity duration-200 ${closedDropdown !== link.label ? "group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100" : ""}`}>
+                  <div className="rounded-2xl bg-white p-2 shadow-[0_8px_30px_rgb(0_0_0/0.12)] ring-1 ring-black/5">
+                    {items.map((item) => (
+                      <Link key={item.href} href={item.href} onClick={() => setClosedDropdown(link.label)} className="block rounded-xl px-4 py-3 text-sm text-ink/80 transition-colors hover:bg-black/[0.04] hover:text-ink focus-visible:bg-black/[0.04]">
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+              </div>
             );
           })}
         </nav>
@@ -88,7 +113,7 @@ export const Header = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="mx-auto mt-2 flex max-w-[1169px] origin-top flex-col gap-1 rounded-2xl bg-white/90 p-2 shadow-[0_8px_30px_rgb(0_0_0/0.08)] ring-1 ring-black/5 backdrop-blur-xl lg:hidden"
+            className="mx-auto mt-2 flex max-h-[calc(100dvh-6rem)] max-w-[1169px] origin-top flex-col gap-1 overflow-y-auto rounded-2xl bg-white/90 p-2 shadow-[0_8px_30px_rgb(0_0_0/0.08)] ring-1 ring-black/5 backdrop-blur-xl lg:hidden"
           >
             {[...NAV_LINKS, { label: "Contact Us", href: "#contact" }].map((link, i) => (
               <motion.div
@@ -104,6 +129,15 @@ export const Header = () => {
                 >
                   {link.label}
                 </Link>
+                {dropdowns[link.label] && (
+                  <div className="ml-4 border-l border-black/10 pl-2">
+                    {dropdowns[link.label].map((item) => (
+                      <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="block rounded-xl px-4 py-2.5 text-sm text-ink/70 hover:bg-black/[0.04]">
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </motion.div>
             ))}
           </motion.nav>
