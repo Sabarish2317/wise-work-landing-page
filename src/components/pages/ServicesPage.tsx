@@ -92,7 +92,7 @@ export const ServicesPage = ({ includeOtherServices = true }: { includeOtherServ
       eyebrow="We Make It Smarter"
       title={includeOtherServices ? ["Services Built for", "Your Business"] : ["End-to-End AI", "and IT Services"]}
       body={includeOtherServices
-        ? "From AI and IT to cybersecurity and infrastructure support, we help businesses build, protect and modernize their operations."
+        ? "From AI and IT to staff augmentation, cybersecurity and infrastructure support, we help businesses build, protect and modernize their operations."
         : "IT consulting, cloud services, AI and ML solutions and process automation, delivered at scale and speed by the team behind our own platforms."}
     >
       <Button href="/book-a-call" withPhone>
@@ -122,6 +122,40 @@ export const ServicesPage = ({ includeOtherServices = true }: { includeOtherServ
     </Section>
 
     {includeOtherServices && <>
+    <Section>
+      <Reveal className="w-full" amount={0.1}>
+        <Card className="grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:p-10">
+          <div className="flex flex-col items-start gap-5">
+            <Eyebrow className="text-brand">Technology talent</Eyebrow>
+            <h2 className="text-[32px] leading-[1.08] font-medium tracking-[-0.03em] sm:text-[42px]">IT Staff Augmentation</h2>
+            <p className="max-w-md text-base leading-[1.6] text-muted sm:text-[17px]">
+              Add AI, software, cloud, security and data specialists to your team. Our engineers assess each candidate before you interview them.
+            </p>
+            <Button href="/it-staff-augmentation" className="whitespace-normal text-center">
+              Explore staff augmentation <span aria-hidden>→</span>
+            </Button>
+          </div>
+          <ul className="divide-y divide-line lg:border-l lg:border-line lg:pl-10">
+            {[
+              ["Contract staffing", "Fill a skills gap or cover a busy period with onsite or remote specialists.", "/figma/icon-realtime.svg"],
+              ["Contract-to-hire", "Work with a specialist on contract before offering a permanent role.", "/figma/icon-transfer-blue.svg"],
+              ["Dedicated teams", "Set priorities for a team led by Wise Work for ongoing development and support.", "/figma/icon-automated.svg"],
+            ].map(([title, body, icon]) => (
+              <li key={title} className="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand/[0.07]">
+                  <Image src={icon} alt="" width={24} height={24} />
+                </span>
+                <div>
+                  <h3 className="text-lg leading-tight font-medium">{title}</h3>
+                  <p className="mt-1.5 text-[14.5px] leading-[1.5] text-muted">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </Reveal>
+    </Section>
+
     <CybersecuritySection />
 
     <Section>

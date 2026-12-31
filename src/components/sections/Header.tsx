@@ -15,6 +15,7 @@ const dropdowns: Record<string, { label: string; href: string }[]> = {
     { label: "Infrastructure and Hardware Services", href: "/hardware-services" },
     { label: "Cybersecurity Services", href: "/cybersecurity" },
     { label: "Patent Gym™", href: "/patent-gym" },
+    { label: "IT Staff Augmentation", href: "/it-staff-augmentation" },
   ],
 };
 
